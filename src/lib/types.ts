@@ -11,6 +11,8 @@ export type CategoryIconName =
   | "gearbox"
   | "cooling";
 
+export type SortOption = "cheapest" | "expensive" | "bestselling" | "newest";
+
 export interface Category {
   id: string;
   name: string;
@@ -37,6 +39,20 @@ export interface VehicleMake {
   models: VehicleModel[];
 }
 
+export interface CompatibleVehicle {
+  make: string;
+  model: string;
+  yearFrom: number;
+  yearTo: number;
+  trim?: string;
+  source: "catalog" | "supplier-verified";
+}
+
+export interface SpecItem {
+  label: string;
+  value: string;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -48,6 +64,11 @@ export interface Product {
   oldPrice?: number;
   stockStatus: StockStatus;
   leadTimeDays?: number;
+  warranty: boolean;
+  description: string;
+  specs: SpecItem[];
+  compatibleVehicles: CompatibleVehicle[];
+  salesCount: number;
 }
 
 export interface Review {

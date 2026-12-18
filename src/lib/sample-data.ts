@@ -2,6 +2,7 @@ import type {
   Article,
   Brand,
   Category,
+  CompatibleVehicle,
   FaqItem,
   Product,
   Review,
@@ -115,6 +116,17 @@ export const sampleVehicleMakes: VehicleMake[] = [
   },
 ];
 
+function compat(
+  make: string,
+  model: string,
+  yearFrom: number,
+  yearTo: number,
+  trim?: string,
+  source: CompatibleVehicle["source"] = "catalog",
+): CompatibleVehicle {
+  return { make, model, yearFrom, yearTo, trim, source };
+}
+
 export const sampleProducts: Product[] = [
   {
     id: "p1",
@@ -127,6 +139,20 @@ export const sampleProducts: Product[] = [
     oldPrice: 2_150_000,
     stockStatus: "confirmed",
     leadTimeDays: 2,
+    warranty: true,
+    description:
+      "لنت ترمز جلو بوش با ترکیب نیمه‌فلزی، مناسب استفاده روزمره شهری؛ دارای کمترین صدای ترمز و غبار کم روی رینگ.",
+    specs: [
+      { label: "جنس لنت", value: "نیمه‌فلزی" },
+      { label: "محل نصب", value: "محور جلو" },
+      { label: "تعداد در بسته", value: "۴ عدد" },
+      { label: "استاندارد", value: "ECE R90" },
+    ],
+    compatibleVehicles: [
+      compat("ایران‌خودرو", "پژو ۲۰۶", 1375, 1403, "TU3"),
+      compat("ایران‌خودرو", "پژو ۲۰۶", 1375, 1403, "TU5"),
+    ],
+    salesCount: 340,
   },
   {
     id: "p2",
@@ -138,6 +164,19 @@ export const sampleProducts: Product[] = [
     price: 2_950_000,
     stockStatus: "confirmed",
     leadTimeDays: 3,
+    warranty: true,
+    description:
+      "دیسک ترمز جلوی چدنی با روکش ضدزنگ؛ تعویض جفت برای عملکرد یکسان ترمز توصیه می‌شود.",
+    specs: [
+      { label: "قطر", value: "۲۶۶ میلی‌متر" },
+      { label: "نوع", value: "توپُر (Vented)" },
+      { label: "تعداد در بسته", value: "۲ عدد" },
+    ],
+    compatibleVehicles: [
+      compat("ایران‌خودرو", "پژو پارس", 1378, 1403),
+      compat("ایران‌خودرو", "سمند", 1382, 1403),
+    ],
+    salesCount: 180,
   },
   {
     id: "p3",
@@ -149,6 +188,20 @@ export const sampleProducts: Product[] = [
     price: 320_000,
     stockStatus: "confirmed",
     leadTimeDays: 1,
+    warranty: false,
+    description:
+      "فیلتر روغن با راندمان صافشی بالا و شیر اطمینان استاندارد؛ همراه هر سرویس روغن تعویض شود.",
+    specs: [
+      { label: "نوع", value: "کارتریجی" },
+      { label: "ارتفاع", value: "۷۹ میلی‌متر" },
+      { label: "رزوه", value: "M20x1.5" },
+    ],
+    compatibleVehicles: [
+      compat("ایران‌خودرو", "سمند", 1382, 1403, "EF7"),
+      compat("ایران‌خودرو", "پژو پارس", 1378, 1403, "EF7"),
+      compat("ایران‌خودرو", "دنا پلاس", 1394, 1403, "EF7"),
+    ],
+    salesCount: 620,
   },
   {
     id: "p4",
@@ -160,6 +213,16 @@ export const sampleProducts: Product[] = [
     price: 4_800_000,
     oldPrice: 5_400_000,
     stockStatus: "on_request",
+    warranty: true,
+    description:
+      "کمک فنر گازی جلو با تنظیم سفتی استاندارد کارخانه؛ تعویض توصیه‌شده به‌صورت جفتی.",
+    specs: [
+      { label: "نوع", value: "گازی" },
+      { label: "محل نصب", value: "محور جلو" },
+      { label: "تعداد در بسته", value: "۱ عدد" },
+    ],
+    compatibleVehicles: [compat("ایران‌خودرو", "رانا پلاس", 1390, 1403)],
+    salesCount: 95,
   },
   {
     id: "p5",
@@ -170,6 +233,16 @@ export const sampleProducts: Product[] = [
     categorySlug: "electrical",
     price: 8_600_000,
     stockStatus: "on_request",
+    warranty: true,
+    description:
+      "دینام (آلترناتور) با توان ۷۰ آمپر؛ دارای کوئلینگ داخلی و بلبرینگ بوش.",
+    specs: [
+      { label: "توان", value: "۷۰ آمپر" },
+      { label: "ولتاژ", value: "۱۴ ولت" },
+      { label: "تعداد پولی", value: "۶ شیار" },
+    ],
+    compatibleVehicles: [compat("ایران‌خودرو", "پژو ۲۰۶", 1375, 1403, "TU5")],
+    salesCount: 60,
   },
   {
     id: "p6",
@@ -181,6 +254,16 @@ export const sampleProducts: Product[] = [
     price: 1_150_000,
     stockStatus: "confirmed",
     leadTimeDays: 2,
+    warranty: true,
+    description:
+      "تسمه تایم لاستیک‌کیفیت بالا با نخ‌های مقاوم؛ تعویض هر ۶۰ هزار کیلومتر توصیه می‌شود.",
+    specs: [
+      { label: "تعداد دندانه", value: "۱۴۱" },
+      { label: "عرض", value: "۱۷ میلی‌متر" },
+      { label: "بازه تعویض", value: "۶۰ هزار کیلومتر" },
+    ],
+    compatibleVehicles: [compat("ایران‌خودرو", "پژو پارس", 1378, 1403, "XU7")],
+    salesCount: 210,
   },
   {
     id: "p7",
@@ -192,6 +275,15 @@ export const sampleProducts: Product[] = [
     price: 2_250_000,
     stockStatus: "confirmed",
     leadTimeDays: 3,
+    warranty: true,
+    description:
+      "واتر پمپ کامل با پروانه فلزی و آب‌بند مقاوم؛ همراه واشر نصب.",
+    specs: [
+      { label: "جنس پروانه", value: "فلزی" },
+      { label: "همراه بسته", value: "واشر آب‌بندی" },
+    ],
+    compatibleVehicles: [compat("ایران‌خودرو", "سمند", 1382, 1403, "LX")],
+    salesCount: 140,
   },
   {
     id: "p8",
@@ -202,6 +294,15 @@ export const sampleProducts: Product[] = [
     categorySlug: "gearbox-parts",
     price: 950_000,
     stockStatus: "unavailable",
+    warranty: false,
+    description:
+      "دستگاه دنده کامل با بوش فلزی؛ در حال حاضر موجود قطعی نیست و پس از استعلام از تأمین‌کننده تأیید می‌شود.",
+    specs: [
+      { label: "جنس بوش", value: "فلزی" },
+      { label: "پوشش", value: "کروم" },
+    ],
+    compatibleVehicles: [compat("سایپا", "پراید", 1372, 1399)],
+    salesCount: 45,
   },
   {
     id: "p9",
@@ -214,6 +315,19 @@ export const sampleProducts: Product[] = [
     oldPrice: 2_750_000,
     stockStatus: "confirmed",
     leadTimeDays: 2,
+    warranty: true,
+    description:
+      "شمع ایرادیوم با عمر مفید بالا و استارت سرد بهتر؛ تعویض هم‌زمان هر ۴ شمع توصیه می‌شود.",
+    specs: [
+      { label: "الکترود مرکزی", value: "ایرادیوم" },
+      { label: "بازه تعویض", value: "۶۰ هزار کیلومتر" },
+      { label: "تعداد در بسته", value: "۴ عدد" },
+    ],
+    compatibleVehicles: [
+      compat("ایران‌خودرو", "پژو ۲۰۶", 1375, 1403, "TU3"),
+      compat("ایران‌خودرو", "پژو ۲۰۶", 1375, 1403, "TU5"),
+    ],
+    salesCount: 410,
   },
   {
     id: "p10",
@@ -225,6 +339,16 @@ export const sampleProducts: Product[] = [
     price: 780_000,
     stockStatus: "confirmed",
     leadTimeDays: 1,
+    warranty: false,
+    description:
+      "سیلندر ترمز چرخ عقب با آب‌بند لاستیکی مقاوم به سیال ترمز DOT4.",
+    specs: [
+      { label: "قطر پیستون", value: "۱۷.۴۶ میلی‌متر" },
+      { label: "محل نصب", value: "محور عقب" },
+      { label: "تعداد در بسته", value: "۱ عدد" },
+    ],
+    compatibleVehicles: [compat("سایپا", "تیبا ۲", 1390, 1400)],
+    salesCount: 230,
   },
   {
     id: "p11",
@@ -235,6 +359,15 @@ export const sampleProducts: Product[] = [
     categorySlug: "suspension",
     price: 6_300_000,
     stockStatus: "on_request",
+    warranty: true,
+    description:
+      "کیت جلوبندی کامل شامل سیبک، بوش و میل‌موج؛ مناسب تعویض یک‌باره پس از ۱۰۰ هزار کیلومتر.",
+    specs: [
+      { label: "محتویات کیت", value: "سیبک، بوش، میل‌موج" },
+      { label: "تعداد قطعات", value: "۸ عدد" },
+    ],
+    compatibleVehicles: [compat("سایپا", "ساینا", 1395, 1403, "S")],
+    salesCount: 70,
   },
   {
     id: "p12",
@@ -245,8 +378,52 @@ export const sampleProducts: Product[] = [
     categorySlug: "body-parts",
     price: 1_950_000,
     stockStatus: "unavailable",
+    warranty: false,
+    description:
+      "آینه بغل برقی با موتور تنظیم دو محوره؛ در حال حاضر موجود قطعی نیست.",
+    specs: [
+      { label: "سمت", value: "راست" },
+      { label: "نوع تنظیم", value: "برقی" },
+    ],
+    compatibleVehicles: [compat("ایران‌خودرو", "پژو ۲۰۶", 1375, 1403)],
+    salesCount: 55,
   },
 ];
+
+export function getProductBySlug(slug: string): Product | undefined {
+  return sampleProducts.find((product) => product.slug === slug);
+}
+
+export function getProductsForCategory(categorySlug: string): Product[] {
+  if (categorySlug === "all") return sampleProducts;
+  return sampleProducts.filter(
+    (product) => product.categorySlug === categorySlug,
+  );
+}
+
+export function getCategoryBySlug(slug: string): Category | undefined {
+  return sampleCategories.find((category) => category.slug === slug);
+}
+
+export function getRelatedProducts(product: Product): Product[] {
+  return sampleProducts.filter(
+    (p) => p.id !== product.id && p.categorySlug === product.categorySlug,
+  );
+}
+
+export function getAlternativeProducts(product: Product): Product[] {
+  const alternative = sampleProducts.find(
+    (p) =>
+      p.id !== product.id &&
+      p.compatibleVehicles.some((v) =>
+        product.compatibleVehicles.some(
+          (pv) => pv.make === v.make && pv.model === v.model,
+        ),
+      ) &&
+      p.categorySlug !== product.categorySlug,
+  );
+  return alternative ? [alternative] : [];
+}
 
 export const sampleReviews: Review[] = [
   {
