@@ -6,18 +6,19 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\VehicleMake;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Cache;
 
 class VehicleController extends Controller
 {
     public function tree(): JsonResponse
     {
-        $makes = VehicleMake::query()
-            ->with(['models' => fn ($query) => $query->with(['years', 'trims'])->orderBy('sort_order')])
-            ->orderBy('sort_order')
-            ->get();
+        $data = Cache::remember('api:vehicle-tree', 3600, function () {
+            $makes = VehicleMake::query()
+                ->with(['models' => fn ($query) => $query->with(['years', 'trims'])->orderBy('sort_order')])
+                ->orderBy('sort_order')
+                ->get();
 
-        return response()->json([
-            'data' => $makes->map(fn ($make) => [
+            return $makes->map(fn ($make) => [
                 'id' => $make->id,
                 'name' => $make->name,
                 'slug' => $make->slug,
@@ -31,8 +32,10 @@ class VehicleController extends Controller
                         'name' => $trim->name,
                     ]),
                 ]),
-            ]),
-        ]);
+            ])->all();
+        });
+
+        return response()->json(['data' => $data]);
     }
 
     public function categories(): JsonResponse
