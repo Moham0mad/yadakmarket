@@ -11,6 +11,12 @@ import {
   sampleProducts,
   sampleReviews,
 } from "@/lib/sample-data";
+import {
+  breadcrumbJsonLd,
+  jsonLdScript,
+  productJsonLd,
+  SITE_URL,
+} from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,8 +33,17 @@ export function generateMetadata({ params }: ProductPageProps): Metadata {
   const product = getProductBySlug(params.slug);
   if (!product) return { title: "محصول یافت نشد" };
   return {
-    title: product.name,
-    description: product.description,
+    title: `${product.name} — کد ${product.partCode}`,
+    description: product.description.slice(0, 160),
+    alternates: {
+      canonical: `/product/${product.slug}`,
+    },
+    openGraph: {
+      type: "website",
+      title: product.name,
+      description: product.description.slice(0, 160),
+      url: `${SITE_URL}/product/${product.slug}`,
+    },
   };
 }
 
@@ -38,9 +53,24 @@ export default function ProductPage({ params }: ProductPageProps) {
 
   const related = getRelatedProducts(product);
   const alternatives = getAlternativeProducts(product);
+  const category = product.categorySlug;
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLdScript(productJsonLd(product))}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLdScript(
+          breadcrumbJsonLd([
+            { name: "خانه", href: "/" },
+            { name: "دسته‌بندی", href: `/category/${category}` },
+            { name: product.name, href: `/product/${product.slug}` },
+          ]),
+        )}
+      />
       <Header />
       <main className="flex-1">
         <nav aria-label="مسیر صفحه" className="container-page pt-4 text-xs text-muted">

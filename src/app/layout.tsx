@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Vazirmatn } from "next/font/google";
 import { CartProvider } from "@/lib/cart-context";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const vazirmatn = Vazirmatn({
@@ -10,16 +11,25 @@ const vazirmatn = Vazirmatn({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "یدک‌مارکت | فروشگاه اینترنتی لوازم یدکی خودرو",
-    template: "%s | یدک‌مارکت",
+    default: `${SITE_NAME} | فروشگاه اینترنتی لوازم یدکی خودرو`,
+    template: `%s | ${SITE_NAME}`,
   },
   description:
     "خرید آنلاین لوازم یدکی خودروهای ایرانی با ضمانت اصالت کالا، جستجوی قطعه بر اساس خودرو و ارسال سریع به سراسر ایران.",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     type: "website",
     locale: "fa_IR",
-    siteName: "یدک‌مارکت",
+    siteName: SITE_NAME,
+    url: SITE_URL,
   },
 };
 

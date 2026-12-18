@@ -7,6 +7,7 @@
 - [ساختار دیتابیس](docs/DATABASE.md)
 - [نقشه صفحات](docs/PAGES.md)
 - [قرارداد API](docs/API.md)
+- [اتصال به ترب](docs/TOROB.md)
 
 ## ساختار پروژه
 - `src/` — فرانت‌اند Next.js 14 (App Router، RTL، TypeScript)
@@ -44,7 +45,13 @@ docker compose exec app php artisan migrate --seed
 Next.js 14 (App Router) │ React 18 │ TypeScript │ Tailwind CSS (RTL) │ Vazirmatn │
 Laravel 13 │ PostgreSQL 16 │ Redis │ Meilisearch │ Docker
 
-> وضعیت: مراحل ۱ تا ۷ کامل + مراحل ۸ و ۹ (پنل مدیریت و سیستم تأمین‌کنندگان). داده‌های نمایشی معیار واقعی قیمت و موجودی نیستند.
+> وضعیت: مراحل ۱ تا ۹ کامل + مرحله ۱۰ (سئو و زیرساخت ترب — فید XML/CSV با توکن، پل API آماده برای اتصال رسمی آینده). داده‌های نمایشی معیار واقعی قیمت و موجودی نیستند.
+
+## سئو و ترب
+- Meta تگ اختصاصی، Canonical، Open Graph، Schema.org (Product + BreadcrumbList) در صفحات محصول و دسته‌بندی
+- `sitemap.xml` پویا و `robots.txt` (مسیرهای سبد خرید و پرداخت بلاک شده‌اند)
+- فید محصولات ترب: `GET /api/torob/feed.xml|feed.csv?token=TOROB_FEED_TOKEN` — بدون توکن غیرفعال (503)؛ موجودی ناموجود در فید نمی‌رود و «قابل سفارش» به‌جای «موجود» ارسال می‌شود
+- پل API ترب (`TorobConnector`) آماده پیاده‌سازی پس از دسترسی به مستندات رسمی پنل فروشندگان — جزئیات در [docs/TOROB.md](docs/TOROB.md)
 
 ## پنل مدیریت
 

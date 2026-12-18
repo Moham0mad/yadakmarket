@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\OtpController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\VehicleController;
+use App\Http\Controllers\TorobFeedController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -13,6 +14,10 @@ Route::get('/categories', [VehicleController::class, 'categories']);
 
 Route::get('/products', [ProductController::class, 'index']);
 Route::get('/products/{slug}', [ProductController::class, 'show']);
+
+Route::get('/torob/status', [TorobFeedController::class, 'status']);
+Route::get('/torob/feed.xml', [TorobFeedController::class, 'xml']);
+Route::get('/torob/feed.csv', [TorobFeedController::class, 'csv']);
 
 Route::middleware('throttle:5,1')->post('/auth/otp/request', [OtpController::class, 'request']);
 Route::post('/auth/otp/verify', [OtpController::class, 'verify']);
