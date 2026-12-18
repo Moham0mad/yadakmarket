@@ -1,4 +1,5 @@
-import { CartIcon, PhoneIcon, SearchIcon, UserIcon } from "@/components/ui/Icons";
+import { CartButton } from "@/components/cart/CartButton";
+import { PhoneIcon, SearchIcon, UserIcon } from "@/components/ui/Icons";
 import { sampleCategories } from "@/lib/sample-data";
 import Link from "next/link";
 
@@ -47,16 +48,7 @@ export function Header() {
             <UserIcon className="h-5 w-5" />
             <span className="hidden md:inline">ورود | ثبت‌نام</span>
           </Link>
-          <Link
-            href="/cart"
-            aria-label="سبد خرید"
-            className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-white transition-colors duration-fast hover:bg-accent-600"
-          >
-            <CartIcon className="h-5 w-5" />
-            <span className="absolute -left-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-navy-800 text-[10px] font-bold">
-              ۰
-            </span>
-          </Link>
+          <CartButton />
         </div>
       </div>
 

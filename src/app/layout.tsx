@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Vazirmatn } from "next/font/google";
+import { CartProvider } from "@/lib/cart-context";
 import "./globals.css";
 
 const vazirmatn = Vazirmatn({
@@ -31,7 +32,9 @@ export default function RootLayout({
         <p className="bg-navy-800 py-1.5 text-center text-xs text-white/90">
           نسخه توسعه — داده‌های نمایشی معیار واقعی قیمت و موجودی نیستند
         </p>
-        {children}
+        <CartProvider>
+          {children}
+        </CartProvider>
       </body>
     </html>
   );

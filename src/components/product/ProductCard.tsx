@@ -1,26 +1,50 @@
+"use client";
+
+import { useCart } from "@/lib/cart-context";
 import { Button } from "@/components/ui/Button";
 import { PackageIcon } from "@/components/ui/Icons";
 import { StockBadge } from "@/components/ui/StockBadge";
 import { discountPercent, formatToman, type Product } from "@/lib/types";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
 function AddToCartArea({ product }: { product: Product }) {
+  const { addItem } = useCart();
+  const [added, setAdded] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
   if (product.stockStatus === "confirmed") {
     return (
       <Button
         size="sm"
+        variant={added ? "secondary" : "primary"}
         className="w-full"
         aria-label={`افزودن ${product.name} به سبد خرید`}
+        onClick={() => {
+          addItem(product);
+          setAdded(true);
+          if (timerRef.current) clearTimeout(timerRef.current);
+          timerRef.current = setTimeout(() => setAdded(false), 2000);
+        }}
       >
-        افزودن به سبد
+        {added ? "به سبد اضافه شد ✓" : "افزودن به سبد"}
       </Button>
     );
   }
   if (product.stockStatus === "on_request") {
     return (
-      <Button size="sm" variant="ghost" className="w-full">
+      <Link
+        href={`/product/${product.slug}`}
+        className="inline-flex h-9 w-full items-center justify-center rounded-lg border border-navy-200 bg-white px-3 text-xs font-medium text-navy-800 transition-colors duration-fast hover:border-navy-400 hover:bg-navy-50"
+      >
         استعلام و سفارش
-      </Button>
+      </Link>
     );
   }
   return (

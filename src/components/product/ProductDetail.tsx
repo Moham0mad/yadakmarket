@@ -2,24 +2,29 @@
 
 import { Button } from "@/components/ui/Button";
 import { PackageIcon, ShieldCheckIcon, TruckIcon } from "@/components/ui/Icons";
+import { useCart } from "@/lib/cart-context";
 import { formatToman, discountPercent, type Product } from "@/lib/types";
 import { useState } from "react";
 
 export function ProductPurchasePanel({ product }: { product: Product }) {
+  const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [notice, setNotice] = useState("");
+  const [added, setAdded] = useState(false);
   const discount = discountPercent(product.price, product.oldPrice);
 
   const total = product.price * quantity;
 
-  function handleAction() {
-    if (product.stockStatus === "confirmed") {
-      setNotice("اتصال سبد خرید و پرداخت در مرحله ششم پروژه فعال می‌شود.");
-    } else if (product.stockStatus === "on_request") {
-      setNotice(
-        "استعلام از تأمین‌کننده پس از اتصال Backend فعال می‌شود؛ موجودی قطعی فعلاً اعلام نمی‌شود.",
-      );
-    }
+  function handleAdd() {
+    addItem(product, quantity);
+    setAdded(true);
+    setNotice("");
+  }
+
+  function handleInquiry() {
+    setNotice(
+      "استعلام از تأمین‌کننده پس از اتصال Backend فعال می‌شود؛ موجودی قطعی فعلاً اعلام نمی‌شود.",
+    );
   }
 
   return (
@@ -86,13 +91,15 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
 
       {product.stockStatus === "confirmed" ? (
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
-          <Button onClick={handleAction}>افزودن به سبد خرید</Button>
-          <Button variant="secondary" onClick={handleAction}>
+          <Button onClick={handleAdd}>
+            {added ? "به سبد اضافه شد ✓" : "افزودن به سبد خرید"}
+          </Button>
+          <Button variant="secondary" onClick={handleAdd}>
             خرید سریع
           </Button>
         </div>
       ) : product.stockStatus === "on_request" ? (
-        <Button variant="secondary" className="mt-4 w-full" onClick={handleAction}>
+        <Button variant="secondary" className="mt-4 w-full" onClick={handleInquiry}>
           استعلام و سفارش
         </Button>
       ) : (
