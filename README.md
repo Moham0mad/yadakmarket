@@ -6,15 +6,42 @@
 - [معماری](docs/ARCHITECTURE.md)
 - [ساختار دیتابیس](docs/DATABASE.md)
 - [نقشه صفحات](docs/PAGES.md)
+- [قرارداد API](docs/API.md)
 
-## اجرا
+## ساختار پروژه
+- `src/` — فرانت‌اند Next.js 14 (App Router، RTL، TypeScript)
+- `backend/` — API پنل Laravel 13 (Modular Monolith) با PostgreSQL، Redis، Meilisearch
+
+## اجرا — فرانت‌اند
 
 ```bash
 npm install
 npm run dev
 ```
 
-## فناوری‌ها
-Next.js 14 (App Router) │ React 18 │ TypeScript │ Tailwind CSS (RTL) │ فونت Vazirmatn
+## اجرا — بک‌اند
 
-> وضعیت: مراحل ۲ تا ۵ (Design System، صفحه اصلی، صفحه دسته‌بندی و صفحه محصول). داده‌ها نمایشی‌اند و معیار واقعی قیمت و موجودی نیستند.
+```bash
+cd backend
+cp .env.example .env
+composer install
+php artisan key:generate
+php artisan migrate:fresh --seed   # حالت محلی: SQLite؛ با Docker: PostgreSQL
+php artisan test
+```
+
+با Docker Compose (کل استک: Nginx، PHP-FPM، PostgreSQL، Redis، Meilisearch):
+
+```bash
+cp backend/.env.example backend/.env   # POSTGRES_PASSWORD و MEILI_MASTER_KEY را تنظیم کنید
+docker compose up -d --build
+docker compose exec app php artisan migrate --seed
+```
+
+> قرارداد کامل نقاط پایانی در [docs/API.md](docs/API.md).
+
+## فناوری‌ها
+Next.js 14 (App Router) │ React 18 │ TypeScript │ Tailwind CSS (RTL) │ Vazirmatn │
+Laravel 13 │ PostgreSQL 16 │ Redis │ Meilisearch │ Docker
+
+> وضعیت: مراحل ۱ تا ۶ کامل (UI تا پرداخت آزمایشی) + مرحله ۷ (Backend و دیتابیس). داده‌های نمایشی معیار واقعی قیمت و موجودی نیستند.
