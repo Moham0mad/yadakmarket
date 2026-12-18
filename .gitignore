@@ -7,6 +7,10 @@
 npm-debug.log*
 .env*
 !.env.example
+!.env.production.example
 /.next/types/
 tsconfig.tsbuildinfo
 next-env.d.ts
+
+# بکاپ‌های دیتابیس (مرحله دوازدهم)
+backups/

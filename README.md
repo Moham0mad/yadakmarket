@@ -8,6 +8,7 @@
 - [نقشه صفحات](docs/PAGES.md)
 - [قرارداد API](docs/API.md)
 - [اتصال به ترب](docs/TOROB.md)
+- [راهنمای استقرار روی سرور](docs/DEPLOYMENT.md)
 
 ## ساختار پروژه
 - `src/` — فرانت‌اند Next.js 14 (App Router، RTL، TypeScript)
@@ -45,7 +46,13 @@ docker compose exec app php artisan migrate --seed
 Next.js 14 (App Router) │ React 18 │ TypeScript │ Tailwind CSS (RTL) │ Vazirmatn │
 Laravel 13 │ PostgreSQL 16 │ Redis │ Meilisearch │ Docker
 
-> وضعیت: مراحل ۱ تا ۹ کامل + مرحله ۱۰ (سئو و زیرساخت ترب — فید XML/CSV با توکن، پل API آماده برای اتصال رسمی آینده). داده‌های نمایشی معیار واقعی قیمت و موجودی نیستند.
+> وضعیت: هر ۱۲ مرحله کامل — سئو و پل ترب (۱۰)، تست امنیت/عملکرد/UX (۱۱)، آماده‌سازی انتشار (۱۲). درگاه پرداخت واقعی پس از اخذ قرارداد درگاه متصل می‌شود. داده‌های نمایشی معیار واقعی قیمت و موجودی نیستند.
+
+## استقرار تولید
+```bash
+docker compose -f docker-compose.prod.yml up -d --build
+```
+راهنمای کامل (HTTPS، بکاپ روزانه، لاگ، چک‌لیست امنیتی): [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 
 ## سئو و ترب
 - Meta تگ اختصاصی، Canonical، Open Graph، Schema.org (Product + BreadcrumbList) در صفحات محصول و دسته‌بندی
