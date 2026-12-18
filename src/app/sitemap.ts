@@ -11,6 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, changeFrequency: "daily", priority: 1 },
     { url: `${SITE_URL}/category/all`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${SITE_URL}/offers`, changeFrequency: "daily", priority: 0.8 },
+    { url: `${SITE_URL}/new-products`, changeFrequency: "daily", priority: 0.8 },
+    { url: `${SITE_URL}/faq`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/cart`, changeFrequency: "monthly", priority: 0.3 },
   ];
 

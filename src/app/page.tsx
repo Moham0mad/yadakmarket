@@ -58,7 +58,7 @@ export default function HomePage() {
           <BrandsRow />
         </Section>
 
-        <Section title="راهنمای خرید قطعات" moreHref="/blog">
+        <Section title="راهنمای خرید قطعات">
           <BuyingGuide />
         </Section>
 

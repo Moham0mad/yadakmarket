@@ -4,11 +4,9 @@ import Link from "next/link";
 
 const serviceLinks = [
   { label: "سؤالات متداول", href: "/faq" },
-  { label: "راهنمای خرید", href: "/blog" },
-  { label: "ثبت درخواست پشتیبانی", href: "/account/support" },
-  { label: "رویه مرجوعی کالا", href: "/pages/returns" },
-  { label: "درباره ما", href: "/pages/about" },
-  { label: "تماس با ما", href: "/pages/contact" },
+  { label: "پیشنهادهای ویژه", href: "/offers" },
+  { label: "جدیدترین محصولات", href: "/new-products" },
+  { label: "سفارش‌های من", href: "/account/orders" },
 ];
 
 export function Footer() {

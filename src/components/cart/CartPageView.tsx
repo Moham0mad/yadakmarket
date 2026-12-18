@@ -156,6 +156,10 @@ export function CartPageView() {
             </Button>
           </div>
           {codeError && <p className="mt-1.5 text-xs text-red-600">{codeError}</p>}
+          <p className="mt-1.5 text-[11px] leading-5 text-muted">
+            در این نسخه نمایشی کد <span dir="ltr">YADAK10</span> فعال است؛ کدهای
+            تخفیف واقعی پس از اتصال به Backend تعریف می‌شوند.
+          </p>
           {appliedCode && (
             <p className="mt-1.5 text-xs text-emerald-700">
               کد {appliedCode} اعمال شد.

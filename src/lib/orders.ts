@@ -40,6 +40,16 @@ export function getOrder(code: string): OrderRecord | undefined {
   }
 }
 
+export function listOrders(): OrderRecord[] {
+  try {
+    const raw = window.localStorage.getItem(ORDERS_KEY);
+    const orders: OrderRecord[] = raw ? JSON.parse(raw) : [];
+    return orders.slice().reverse();
+  } catch {
+    return [];
+  }
+}
+
 export function generateOrderCode(): string {
   const random = Math.random().toString(36).slice(2, 5).toUpperCase();
   const time = Date.now().toString(36).toUpperCase().slice(-5);

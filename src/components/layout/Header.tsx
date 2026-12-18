@@ -42,11 +42,11 @@ export function Header() {
             پشتیبانی ۰۲۱–۰۰۰۰۰۰۰
           </span>
           <Link
-            href="/auth/login"
+            href="/account/orders"
             className="flex h-10 items-center gap-1.5 rounded-xl border border-navy-200 px-3 text-xs font-medium text-navy-800 transition-colors duration-fast hover:border-navy-400 hover:bg-navy-50 md:text-sm"
           >
             <UserIcon className="h-5 w-5" />
-            <span className="hidden md:inline">ورود | ثبت‌نام</span>
+            <span className="hidden md:inline">سفارش‌های من</span>
           </Link>
           <CartButton />
         </div>
